@@ -1,0 +1,18 @@
+---
+linux:  # Группа хостов
+  children:  # Обозначение, что будет подгруппа хостов
+    nginx:  # Имя подгруппы хостов
+      hosts:  # Узлы группы
+        deb1:  # backend
+          ansible_host: 51.250.100.118  # Адрес машины
+          ansible_ssh_private_key_file: "/home/vm12/.ssh/id_ed25519"
+        deb2: # proxy
+          ansible_host: 89.169.170.201  # Адрес машины
+          ansible_ssh_private_key_file: "/home/vm12/.ssh/id_ed25519"
+        deb3:
+          ansible_host: 89.169.167.17  # Адрес машины
+          ansible_ssh_private_key_file: "/home/vm12/.ssh/id_ed25519"
+  vars:  # Переменные, доступные или используемые для всех подгрупп
+    ansible_user: "vm12"
+    ansible_become: true  # Становиться ли другим пользователем после подкл>
+    ansible_become_user: "root"

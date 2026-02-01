@@ -1,0 +1,21 @@
+---
+- name: Установка стандартных пакетов
+  hosts: all
+  roles:
+    - role: default_packages
+  tags:
+    - install_packages
+
+- name: Установка и настройка отдающего nginx c кастомной страницей
+  hosts: deb1, deb3
+  roles:
+    - role: nginx_custom
+  tags:
+    - nginx_custom
+
+- name: Установка проксирующего nginx
+  hosts: deb2
+  roles:
+    - role: nginx_proxy
+  tags:
+    - nginx_proxy

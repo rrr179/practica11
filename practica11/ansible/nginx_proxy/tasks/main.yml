@@ -1,0 +1,24 @@
+---
+# tasks file for nginx_proxy
+- name: Установка Nginx
+  apt:
+    name: nginx
+    state: present
+
+- name: Настройка конфигурации Nginx
+  template:
+    src: proxy.conf.j2
+    dest: /etc/nginx/sites-available/proxy.conf
+  notify: "Nginx Reloader"
+
+- name: Создание символьной ссылки для активации конфигурации
+  file:
+    src: /etc/nginx/sites-available/proxy.conf
+    dest: /etc/nginx/sites-enabled/proxy.conf
+    state: link
+
+- name: 5. Удаление дефолтной конфигурации
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: "Nginx Reloader"
